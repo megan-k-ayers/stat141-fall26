@@ -207,7 +207,7 @@ ggplot(evals, aes(x = bty_avg, y = score, color = gender)) +
 
 **a.** Regardless of what you found in Exercise 3, we will now use bootstrapping to conduct inference on parameters of the model we constructed there. Construct a 80% confidence interval for the coefficient for `bty_avg` using the bootstrap with `reps = 1000` and the percentile method (this may take a minute to run). **Be sure to state the confidence interval, and interpret the confidence interval in the context of what your statistic represents.**  [Code and text for this question]
 
-(*Hint: An example of code for simulation-based inference for regression can be found in the "Inference for Regression I" slides. When adapting this code, make sure you are grabbing the estimate for `bty_avg` - check the order of your coefficients in Exercise 3a.*)
+(*Hint: Examples of code for simulation-based inference for regression can be found in the lab solutions and in the "Inference for Regression I" slides. When adapting this code, make sure you are grabbing the estimate for `bty_avg` - check the order of your coefficients in Exercise 3a.*)
 
 *******************************************************************************
 

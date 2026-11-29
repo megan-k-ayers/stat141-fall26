@@ -52,19 +52,10 @@ We have observations on 21 different variables, some categorical and some numeri
 
 
 
-## Exercise 1: Inference for simple linear regression of score vs beauty
-
-**a.** We will start by investigating the data with simple linear regression. First, use `ggplot` to make a scatterplot of `score` (our response variable) by `bty_avg` (our explanatory variable) and *display a regression line*. [Code only for this question]
-
-*******************************************************************************
+## Exercise 1: Simulation-based Inference for Simple Linear Regression
 
 
-
-*******************************************************************************
-
-
-
-**b.** Use `lm()` to create a regression model predicting `score` as a function of `bty_avg`, and display the estimated coefficients using the `get_regression_table()` function. [Code only for this question]
+**a.** We will start by investigating the data with simple linear regression. Use `lm()` to create a regression model predicting `score` (our response variable) as a function of `bty_avg` (our explanatory variable), and display the estimated coefficients using the `get_regression_table()` function. [Code only for this question]
 
 *******************************************************************************
 
@@ -74,8 +65,49 @@ We have observations on 21 different variables, some categorical and some numeri
 
 
 
+**b.** We'll now use simulation-based methods to practice conducting inference for the estimated slope coefficient for `bty_avg`. To start, create a bootstrap distribution for the estimated slope. *Hint: An example of code for simulation-based inference for regression can be found in the "Inference for Regression I" slides.*
 
-**c.** Write down the equation for the **fitted** linear model, being sure to include the estimated coefficients in the equation. [Text only for this question]
+*******************************************************************************
+
+
+
+*******************************************************************************
+
+
+
+**c.** Use your bootstrap distribution to estimate the standard error. Use this to calculate a 95% confidence interval for the slope coefficient.
+
+*******************************************************************************
+
+
+
+*******************************************************************************
+
+
+
+**d.** Consider the null hypothesis that the `bty_avg` slope is 0, and the two-sided alternative hypothesis that it is greater than 0. Using your bootstrap standard error and the relevant test statistic, calculate the p-value for these hypotheses.
+
+*******************************************************************************
+
+
+
+*******************************************************************************
+
+
+
+## Exercise 2: Theory-based Inference for Simple Linear Regression
+
+**a.** Returning to the regression table from part 1a, formally assess whether `bty_avg` is a meaningful predictor of `score` by stating a set of two hypotheses, writing down a *theory-based* p-value, and interpreting that p-value. [Text only for this question]
+
+*******************************************************************************
+
+
+
+*******************************************************************************
+
+
+
+**b.** Using the regression table from part 1a, state and interpret the *theory-based* 95% confidence interval for the `bty_avg` coefficient.  [Text only for this question]
 
 *******************************************************************************
 
@@ -86,40 +118,6 @@ We have observations on 21 different variables, some categorical and some numeri
 
 
 
-**d.** Interpret the (i) intercept and the (ii) slope on `bty_avg`, *in context*. Remember to be precise about your language, and revisit the linear regression slides for a refresher if needed (ex. slides 17-18 on 2/23). [Text only for this question]
-
-*******************************************************************************
 
 
 
-*******************************************************************************
-
-
-
-**e.** Formally assess whether `bty_avg` is a meaningful predictor of `score` by stating a set of two hypotheses, writing down a *theory-based* p-value (your previous code should have given it to you!), and interpreting that p-value. [Text only for this question]
-
-*******************************************************************************
-
-
-
-*******************************************************************************
-
-
-
-**f.** State and interpret the *theory-based* 95% confidence interval for the `bty_avg` coefficient. **How does this result align with your conclusion from the previous part?** [Text only for this question]
-
-*******************************************************************************
-
-
-
-*******************************************************************************
-
-
-
-**g.** Is `bty_avg` a "practically significant" predictor of `score`? In other words, does `bty_avg` have a "big" effect on `score`? [Text only for this question]
-
-*******************************************************************************
-
-
-
-*******************************************************************************
