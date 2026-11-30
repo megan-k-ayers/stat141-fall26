@@ -93,7 +93,7 @@ penguins$species <- factor(penguins$species,levels=c("Chinstrap","Gentoo","Adeli
 
 ### Reed Theses
 
-Do thesis lengths vary by division?
+Do **thesis lengths** vary by division?
 
 ```{r, fig.height=4}
 ggplot(theses,aes(x=division))+geom_bar()+
@@ -107,7 +107,7 @@ ggplot(theses,aes(x=division))+geom_bar()+
 * **Cases**:
 
 
-* **Variables of interest (and type for each)**:
+* **Variables of interest** (and type for each):
 
 
 * **Hypotheses**:
@@ -116,6 +116,12 @@ ggplot(theses,aes(x=division))+geom_bar()+
 * **Helpful visualization to start with:**
 
 :::
+
+```{r}
+#| echo: false
+countdown::countdown(2)
+```
+
 
 ------------------------------------------------------------------------
 
@@ -153,20 +159,15 @@ get_regression_table(mod)
 
 :::
 
-::: fragment
+::: {.fragment .nonincremental}
 
 ```{r}
 mod <- lm(n_pages ~ division, theses)
 get_regression_table(mod)
 ```
 
-:::
-
-::: fragment
 
 **Discuss with Neighbor(s)**:
-
-:::
 
 - What is the equation for the fitted model?
 
@@ -177,6 +178,8 @@ get_regression_table(mod)
 countdown::countdown(3)
 ```
 
+
+:::
 
 ------------------------------------------------------------------------
 
@@ -204,7 +207,7 @@ get_regression_table(mod)
 
 ```{r}
 #| echo: false
-countdown::countdown(4)
+countdown::countdown(3)
 ```
 
 
@@ -238,12 +241,15 @@ Consider the general situation where:
 
 ### Hypotheses
 
+::: nonincremental
+
 Consider the situation where:
 
 * Response variable: quantitative
 
 * Explanatory variable: categorical
 
+:::
 
 ::: fragment
 
@@ -261,7 +267,7 @@ $H_a$: At least one group mean is not equal to the rest (ex. thesis length is re
   
 - How is this test different from previous hypothesis tests?
   
-- How would I write these hypotheses in terms of parameters, $\beta_0,\beta_1,\dots$?
+- How would I write these hypotheses in terms of parameters, $\mu_1,\mu_2,\dots$?
   
 :::
 
