@@ -1,7 +1,7 @@
 ---
 pagetitle: "Inference for Regression IV"
 editor: source
-draft: true
+draft: false
 format: 
   revealjs:
     chalkboard: true
@@ -87,7 +87,7 @@ rm(mod)
 ::: nonincremental
 
 - Work on inference for regression worksheet in small groups of 3-4
-    - Activity file is also posted on the course website next to today's slides
+    - Activity file will also be posted on the course website next to today's slides
     
 <br>
 

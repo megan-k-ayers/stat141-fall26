@@ -552,8 +552,8 @@ scheduled-docs:
           docs:
             - type: Reading
               href: readings/reading38.qmd
-            # - type: Slides
-            #   href: slides/lecture36_reg-inference-wrapup.qmd
+            - type: Slides
+              href: slides/lecture36_reg-inference-wrapup.qmd
             # - type: Activity
             #   href: in_class/inference_for_regression.zip
         - topic: "Lab: Inference for Regression | Quiz 9"
