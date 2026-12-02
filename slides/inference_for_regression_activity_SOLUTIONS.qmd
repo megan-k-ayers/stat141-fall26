@@ -1,0 +1,391 @@
+---
+title: "Multiple Linear Regression: Inference and Model Selection"
+format: 
+  revealjs:
+    chalkboard: true
+    incremental: true
+    theme: [default, custom.scss]
+    height: 900
+    width: 1600
+    slide-number: c
+    auto-stretch: false
+    callout-appearance: simple
+    pdf-max-pages-per-slide: 2
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+    menu: 
+      side: right
+      numbers: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
+                      fig.align = 'center')
+library(tidyverse)
+library(moderndive)
+library(gridExtra)
+set.seed(1)
+data <- nycflights13::flights %>%
+  filter(dest == "PDX", arr_delay < 750)
+mod <- lm(arr_delay ~ air_time + dep_delay * carrier, data)
+data <- mod %>% get_regression_points()
+data$arr_delay <- data$arr_delay_hat + rnorm(1341, 0, sd = 25)
+data <- data %>% select(arr_delay, carrier, dep_delay, air_time)
+data$carrier <- factor(data$carrier, levels = c("B6", "DL", "UA"),
+                       labels = c("JetBlue", "Delta", "United"))
+rm(mod)
+```
+
+
+## Data: Flights to PDX Airport {.smaller}
+We will analyze data on flights arriving to the PDX airport in 2013. We have data on $n=1341$ randomly sampled flights, and for each flight, we have 4 variables:
+
+::: columns
+
+::: {.column .nonincremental}
+
++ Response: Arrival Delay in minutes (`arr_delay`). Can be negative if flight arrived early.
++ Explanatory 1: Airline Carrier (`carrier`).
++ Explanatory 2: Departure Delay in minutes (`dep_delay`). Can be negative if the flight departed early.
++ Explanatory 3: Air Time in minutes (`air_time`). 
+
+:::
+
+::: column
+
+```{r, fig.height=6}
+grid.arrange(
+  ggplot(data, aes(x = arr_delay)) + geom_histogram() + labs(title = "Fig. 1") +
+    theme_bw(),
+  ggplot(data, aes(x = carrier, y = arr_delay)) + geom_boxplot() + 
+    labs(title = "Fig. 2") + theme_bw(),
+  ggplot(data, aes(x = dep_delay, y = arr_delay)) + geom_point(alpha = 0.3) +
+    labs(title = "Fig. 3") + theme_bw(),
+  ggplot(data, aes(x = air_time, y = arr_delay)) + geom_point(alpha = 0.3) +
+    labs(title = "Fig. 4") + theme_bw(),
+  nrow = 2
+)
+```
+
+:::
+
+:::
+
+**Question 1:** Which variables seem to be important predictors of arrival delay? Consider the plots above and context.
+
+- Definitely departure delay, probably air time, maybe carrier but hard to tell.
+
+
+-------------------------------------------------------------------------------
+
+### Question 2:
+
+Let's test if arrival delay varies by airline carrier using ANOVA. 
+
+- **a.** Specify the relevant parameters and the set of hypotheses.
+    + Parameters: $\mu_{\text{JetBlue}}, \mu_{\text{Delta}}, \mu_{\text{United}}$
+    + Null Hypothesis: Average arrival delay does not vary by carrier
+        * $\mu_{\text{JetBlue}} = \mu_{\text{Delta}} = \mu_{\text{United}}$
+    + Alternative Hypothesis: At least one carrier has a different average arrival delay.
+        * For some pair of airlines $i$ and $j$, $\mu_{i} \neq \mu_{j}$
+    
+
+-------------------------------------------------------------------------------
+  
+
+### Question 2:
+
+::: {style="font-size:0.85em;"}
+
+Let's test if arrival delay varies by airline carrier using ANOVA. 
+
+::: nonincremental
+
+- **b.** State the p-value calculated by R (below) and interpret the result in context. What have you learned about these airline carriers from the ANOVA F-test and Figure 2?
+
+:::
+
+<br>
+
+::: {.columns .fragment}
+
+::: column
+
+```{r echo=T}
+mod_carrier <- lm(arr_delay ~ carrier, data)
+anova(mod_carrier)
+```
+
+:::
+
+::: column
+
+```{r}
+ggplot(data, aes(x = carrier, y = arr_delay)) + geom_boxplot() + 
+    labs(title = "Fig. 2") + theme_bw()
+```
+
+:::
+
+:::
+
+
+- **P-value**: `Pr(>F)` is 0.00001621, so the probability of observing an F-statistic this large or larger if there is no difference across carriers is very very small. So it seems reasonable to conclude that there *is some difference* in arrival delay between carriers. 
+
+:::
+
+-------------------------------------------------------------------------------
+
+### Question 3:
+
+::: nonincremental
+
+Suppose we decide to model arrival delay using air time, departure delay, and carrier. We are considering additionally including an interaction term between departure delay and carrier. We will use a Nested F-Test to determine if we should use the "small" or "large" model, as defined below.
+
+  + Small Model: Predict Arrival Delay with Air Time, Departure Delay, and Carrier
+  + Large Model: Predict Arrival Delay with Air Time, Departure Delay, Carrier, and the interaction between Departure Delay and Carrier. 
+
+**a.** How many coefficients are in each of the small and large models? What variables do they represent?
+
+:::
+
+::: columns
+
+::: column
+
+- **Small**: 5 coefficients
+    - Intercept (reference level carrier)
+    - Air time, Departure delay
+    - 2 indicators for carriers
+
+:::
+
+::: column
+
+- **Large**: 7 coefficients
+    - Same 5 from the small model
+    - +2 interactions of dep. delay and carrier indicators
+
+:::
+
+:::
+
+
+-------------------------------------------------------------------------------
+
+### Question 3:
+
+::: nonincremental
+
+Suppose we decide to model arrival delay using air time, departure delay, and carrier. We are considering additionally including an interaction term between departure delay and carrier. We will use a Nested F-Test to determine if we should use the "small" or "large" model, as defined below.
+
+  + Small Model: Predict Arrival Delay with Air Time, Departure Delay, and Carrier
+  + Large Model: Predict Arrival Delay with Air Time, Departure Delay, Carrier, and the interaction between Departure Delay and Carrier. 
+
+**b.** Write down the set of hypotheses for a Nested F-Test to compare the small and large model above.
+
+:::
+
+- **Null Hypothesis:** The small model is sufficient to explain arrival delay
+- **Alternative Hypothesis:** The large model is superior to the small model at explaining arrival delay.
+  
+  
+-------------------------------------------------------------------------------
+
+### Question 3:
+
+::: nonincremental
+
+::: {style="font-size:0.8em;"}
+
+Suppose we decide to model arrival delay using air time, departure delay, and carrier. We are considering additionally including an interaction term between departure delay and carrier. We will use a Nested F-Test to determine if we should use the "small" or "large" model, as defined below.
+
+  + Small Model: Predict Arrival Delay with Air Time, Departure Delay, and Carrier
+  + Large Model: Predict Arrival Delay with Air Time, Departure Delay, Carrier, and the interaction between Departure Delay and Carrier. 
+
+**c.** State the p-value calculated by R (below) and interpret the results of the Nested F-Test in context.
+
+```{r echo=T}
+#| output-location: column
+mod1 <- lm(arr_delay ~ air_time + dep_delay + carrier, data)
+mod2 <- lm(arr_delay ~ air_time + dep_delay * carrier, data)
+anova(mod1, mod2)
+```
+
+:::
+
+:::
+
+- **P-value**: 0.00561
+- **Interpretation**: If the models truly have equal explanatory power, we'd see an F statistic this or more extreme 0.561% of the time, so we can reasonably conclude that the large model is meaningfully better.
+
+
+-------------------------------------------------------------------------------
+
+### Question 4:
+
+::: nonincremental
+
+Suppose your colleague proposes using a Nested F-Test to determine compare the two models defined below.
+
+  + Model 1: Predict Arrival Delay with Departure Delay, log(Departure Delay), and Carrier
+  + Model 2: Predict Arrival Delay with Air Time, Carrier, and the interaction between Air Time and Carrier. 
+
+Explain why a nested F-test [cannot]{.underline} be conducted to compare these two models.
+
+:::
+
+
+- These models are **not nested!** There is no "small" and "big" model, where the big model includes all the terms of the small model.
+
+
+
+-------------------------------------------------------------------------------
+
+### Question 5:
+Below are two plots to help assess assumptions of the large model, as defined before in Q3. Assess the conditions for conducting theory-based inference with linear regression.
+
+```{r out.width="100%",fig.asp=0.4}
+grid.arrange(
+  mod2 %>% get_regression_points() %>%
+    ggplot(aes(x = arr_delay_hat, y = residual)) + geom_point(alpha = 0.3) +
+    geom_smooth(method = "lm", se = F) + theme_bw(),
+  mod2 %>% get_regression_points() %>%
+    ggplot(aes(x = residual)) + geom_histogram(bins = 30) + theme_bw(),
+  nrow = 1
+)
+```
+
+-------------------------------------------------------------------------------
+
+
+### Question 5:
+
+::: {style="font-size:0.725em;"}
+
+Below are two plots to help assess assumptions of the large model, as defined before in Q3. Assess the conditions for conducting theory-based inference with linear regression.
+
+
+
+```{r out.width="35%",fig.asp=0.4}
+grid.arrange(
+  mod2 %>% get_regression_points() %>%
+    ggplot(aes(x = arr_delay_hat, y = residual)) + geom_point(alpha = 0.3) +
+    geom_smooth(method = "lm", se = F) + theme_bw(),
+  mod2 %>% get_regression_points() %>%
+    ggplot(aes(x = residual)) + geom_histogram(bins = 30) + theme_bw(),
+  nrow = 1
+)
+```
+
+1. **Linearity**: We assess this condition using the residual scatterplot (left). Points seems to fall equally above and below 0 and no obvious non-linear trends are observed - safe to conclude this is met.
+
+2. **Independence**: We have a random sample of flights. It could be the case that one flight being delayed causes another flight to be delayed if they are departing/arriving at the same airport, but since this is a random sample from throughout 2013 it's unlikely this is much of an issue. So, not much reason to believe this assumption isn't met.
+
+3. **Normality**: We assess this condition using the residual histogram (right). The histogram is bell-shaped and centered at 0, which indicates the assumption has been met.
+
+4. **Equal Variance**: We assess this condition using the residual scatterplot (left). On one hand, there seems to be less residual variance (i.e., vertical spread) in the right side of the plot than in the left, which may indicate a violation of this assumption. However, there is also much less data on the right side of the plot. This assumption is not perfectly met, but probably not so severely violated to cause any problems downstream.
+
+:::
+
+-------------------------------------------------------------------------------
+
+### Question 6 (Bonus!):
+
+Examine the regression table below.
+
+```{r echo=T}
+get_regression_table(mod2, conf.level = 0.8)
+```
+
+**a.** Write down the estimated model equation implied by the regression table.
+
+::: fragment
+
+$$
+\begin{aligned}
+\widehat{\text{Arrival Delay}} =& -295 + 0.883x_\text{AirTime} + 0.991x_\text{DepDelay} +\\
+& -9.62x_\text{Delta}-12.8x_\text{United}+\\
+& \ \ \ 0.152(x_\text{DepDelay})(x_\text{Delta})+0.05(x_\text{DepDelay})(x_\text{United})
+\end{aligned}
+$$
+
+:::
+
+-------------------------------------------------------------------------------
+
+### Question 6 (Bonus!):
+
+::: {style="font-size:0.8em;"}
+
+Examine the regression table below.
+
+```{r echo=T}
+get_regression_table(mod2, conf.level = 0.8)
+```
+
+**b.** Interpret, in context, the coefficients for the (i) intercept, (ii) slope term on air time, (iii) the slope term on departure delay. Be particularly careful for when interpreting (iii) !
+
+(i) We **expect** a flight with **0** air time and **0** departure delay on Jet Blue to be 295 minutes early, **on average**.
+(ii) For every **one minute increase** in air time, we **expect** arrival delay to increase by 0.883 minutes, **on average**, holding departure delay and carrier **constant**.
+(iii) For every **one minute increase** in departure delay **for a flight on Jet Blue**, we **expect** arrival time to increase by 0.991 minutes, **on average**, holding air time **constant**.
+
+:::
+
+<!-- Note 1: In models with interaction effects by a categorical variable, it can be helpful to write out the regression "sub-models" by each level of the categorical variable, which we've done in the past many times. I've written these out below. Notice how the intercepts and slope for departure delay vary by carrier. The slope for air time is constant across carriers. -->
+
+<!-- $$ -->
+<!-- \begin{aligned} -->
+<!-- \widehat{\text{Arrival Delay}}\text{ (for Jet Blue)} =& -295 + 0.883\text{AirTime} + 0.991\text{DepDelay}\\ -->
+<!-- \widehat{\text{Arrival Delay}}\text{ (for Delta)} =& (-295-9.62) + 0.883\text{AirTime} + (0.991+0.152)\text{DepDelay}\\ -->
+<!-- \widehat{\text{Arrival Delay}}\text{ (for United)} =& (-295-12.8) + 0.883\text{AirTime} + (0.991+0.05)\text{DepDelay}\\ -->
+<!-- \end{aligned} -->
+<!-- $$ -->
+
+
+
+<!-- Note 2: In (iv), the coefficient on departure delay only applies to the baseline carrier (Jet Blue). The slope coefficient for departure delay is different for Delta and United because of the interaction terms! -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- countdown::countdown(2) -->
+<!-- ``` -->
+
+-------------------------------------------------------------------------------
+
+### Question 6 (Bonus!):
+
+::: {style="font-size:0.8em;"}
+
+Examine the regression table below.
+
+```{r echo=T}
+get_regression_table(mod2, conf.level = 0.8)
+```
+
+**c.** Write down the equation for the specific case when the airline carrier is Delta.
+
+::: fragment
+
+$$
+\widehat{\text{Arrival Delay}}\text{ (for Delta)} = (-295-9.62) + 0.883\text{AirTime} + (0.991+0.152)\text{DepDelay}
+$$
+
+:::
+
+**d.** What is the confidence level for the confidence intervals shown? 
+
+- 80% (this is set by `conf.level = 0.8` in `get_regression_table()`)
+
+
+:::
+
+
+
+

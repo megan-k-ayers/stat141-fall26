@@ -554,8 +554,10 @@ scheduled-docs:
               href: readings/reading38.qmd
             - type: Slides
               href: slides/lecture36_reg-inference-wrapup.qmd
-            # - type: Activity
-            #   href: in_class/inference_for_regression.zip
+            - type: Activity
+              href: in_class/inference_for_regression.zip
+            - type: Activity Solutions
+              href: slides/inference_for_regression_activity_SOLUTIONS.qmd
         - topic: "Lab: Inference for Regression | Quiz 9"
           display-date: Thursday, Dec 3
           date: 12/03/26
@@ -570,8 +572,10 @@ scheduled-docs:
           docs:
             - type: Reading
               href: readings/reading39.qmd
-            # - type: Slides
-            #   href: slides/lecture37_chi-squared.qmd
+            - type: Slides
+              href: slides/lecture37_chi-squared.qmd
+            - type: Slides Printout (Optional)
+              href: handouts/lecture37_chi-squared_handout.pdf
       resources:
             - 'Submit assignment 10 (due Thurs 12/03 at 9am)'
             - 'Take Quiz 9 during lab'

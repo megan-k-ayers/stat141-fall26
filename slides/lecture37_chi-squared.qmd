@@ -1,7 +1,7 @@
 ---
 pagetitle: "Chi-Squared Tests"
 editor: source
-draft: true
+draft: false
 format: 
   revealjs:
     chalkboard: true
@@ -77,10 +77,15 @@ theme_set(theme_bw())
 
 library(palmerpenguins)
 
-theses<-read_csv("data/theses.csv") %>% 
-  filter(division %in% c("ART","HSS","LL","MNS","PRPL")) %>% 
-  drop_na(n_pages, year) %>% filter(n_pages < 200, year > 1920)
 ```
+
+------------------------------------------------------------------------
+
+## Next week's schedule
+
+- Lecture as usual on Monday
+- Tuesday is Thursday: **we meet for our lab times on Tuesday** (exam review)
+- Wednesday lecture: quiz 10 and course wrap up
 
 
 ------------------------------------------------------------------------
