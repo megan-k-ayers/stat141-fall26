@@ -561,11 +561,11 @@ scheduled-docs:
         - topic: "Lab: Inference for Regression | Quiz 9"
           display-date: Thursday, Dec 3
           date: 12/03/26
-          # docs:
-          #     - type: Download Lab 11
-          #       href: lab/lab11.zip
-          #     - type: Download HW 11
-          #       href: hw/hw11.zip
+          docs:
+              - type: Download Lab 11
+                href: lab/lab11.zip
+              - type: Download HW 11
+                href: hw/hw11.zip
         - topic: "Chi-Squared Tests"
           display-date: Friday, Dec 4
           date: 12/04/26

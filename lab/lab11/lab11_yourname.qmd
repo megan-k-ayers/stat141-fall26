@@ -85,7 +85,7 @@ We have observations on 21 different variables, some categorical and some numeri
 
 
 
-**d.** Consider the null hypothesis that the `bty_avg` slope is 0, and the two-sided alternative hypothesis that it is greater than 0. Using your bootstrap standard error and the relevant test statistic, calculate the p-value for these hypotheses.
+**d.** Consider the null hypothesis that the `bty_avg` slope is 0, and the two-sided alternative hypothesis that it is not equal to 0. Using your bootstrap standard error and the relevant test statistic, calculate the p-value for these hypotheses.
 
 *******************************************************************************
 
