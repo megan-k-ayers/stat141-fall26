@@ -79,7 +79,12 @@ penguins$species <- factor(penguins$species,levels=c("Chinstrap","Gentoo","Adeli
 
 - Reading week office hours
 
-- Note card for exam
+- Exam logistics
+    - Leave time to find the room (BIOL 19)
+    - Small desks, leave space
+    - Note card
+    - Study guide
+
 
 ------------------------------------------------------------------------
 

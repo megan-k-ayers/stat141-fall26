@@ -5527,7 +5527,7 @@
     "href": "slides/lecture37_chi-squared.html#next-weeks-schedule",
     "title": "STAT 141",
     "section": "Next week’s schedule",
-    "text": "Next week’s schedule\n\nLecture as usual on Monday\nTuesday is Thursday: we meet for our lab times on Tuesday (exam review)\nWednesday lecture: quiz 10 and course wrap up"
+    "text": "Next week’s schedule\n\nLecture as usual on Monday\nTuesday is Thursday: we meet for our lab times on Tuesday (exam review)\nWednesday lecture: quiz 10 and course wrap up\n\nAny late HWs accepted by Wednesday night!"
   },
   {
     "objectID": "slides/lecture37_chi-squared.html#goals-for-today",
@@ -5541,7 +5541,7 @@
     "href": "slides/lecture37_chi-squared.html#eyesight-example",
     "title": "STAT 141",
     "section": "Eyesight Example",
-    "text": "Eyesight Example\nNear-sightedness typically develops during the childhood years. Quinn, Shin, Maguire, and Stone (1999) explored whether there is a relationship between the type of light children were exposed to at night and their eye health. Data was collected via questionnaires filled out by the children’s parents at a university pediatric ophthalmology clinic.\n\n\n\n\n\n# A tibble: 9 × 3\n  Lighting Eye        n\n  &lt;chr&gt;    &lt;chr&gt;  &lt;int&gt;\n1 dark     Far       40\n2 dark     Near      18\n3 dark     Normal   114\n4 night    Far       39\n5 night    Near      78\n6 night    Normal   115\n7 room     Far       12\n8 room     Near      41\n9 room     Normal    22\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDiscuss with Neighbors:\n\nDoes there appear to be a relationship/dependence?\nWhat would we expect to see if there were no relationship/dependence? Would each block in the barchart be the same size?\nInformally, how could we quantify how “typical” our sample is compared to what we’d see if there were no relationship/dependence?"
+    "text": "Eyesight Example\n\nNear-sightedness typically develops during the childhood years. Quinn, Shin, Maguire, and Stone (1999) explored whether there is a relationship between the type of light children were exposed to at night and their eye health. Data was collected via questionnaires filled out by the children’s parents at a university pediatric ophthalmology clinic.\n\n\n\n\n\n\n# A tibble: 9 × 3\n  Lighting Eye        n\n  &lt;chr&gt;    &lt;chr&gt;  &lt;int&gt;\n1 dark     Far       40\n2 dark     Near      18\n3 dark     Normal   114\n4 night    Far       39\n5 night    Near      78\n6 night    Normal   115\n7 room     Far       12\n8 room     Near      41\n9 room     Normal    22\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDiscuss with Neighbors:\n\nDoes there appear to be a relationship/dependence?\nWhat would we expect to see if there were no relationship/dependence? Would each block in the barchart be the same size?\nInformally, how could we quantify how “typical” our sample is compared to what we’d see if there were no relationship/dependence?"
   },
   {
     "objectID": "slides/lecture37_chi-squared.html#sample-result-tables",
@@ -5576,6 +5576,6 @@
     "href": "slides/lecture37_chi-squared.html#final-exam-in-class-review-requests-1",
     "title": "STAT 141",
     "section": "Final exam in-class review requests",
-    "text": "Final exam in-class review requests\n\nSpend a few minutes reflecting on past quizzes (feel free to open up Gradescope)\nSlack message Megan with 2 topics or questions you would most like covered during in-class review"
+    "text": "Final exam in-class review requests\n\nSpend a few minutes reflecting on past quizzes (feel free to open up Gradescope)\n\n\n\n\n\nQuiz 1: Data Viz + Summary Stats\nQuiz 2: Data Wrangling + Probability\nQuiz 3: Sampling, Study Design, SLR\nQuiz 4: Multiple Linear Regression\nQuiz 5: Sampling + Bootstrap Dists\n\n\n\nQuiz 6: Confidence Intervals (Simulation)\nQuiz 7: Hypothesis Testing (Simulation)\nQuiz 8: Random Variables\nQuiz 9: Theory-Based Inference\n\n\n\n\nSlack message Megan with 2 topics or questions you would most like covered during in-class review"
   }
 ]

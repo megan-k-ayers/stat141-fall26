@@ -86,6 +86,7 @@ library(palmerpenguins)
 - Lecture as usual on Monday
 - Tuesday is Thursday: **we meet for our lab times on Tuesday** (exam review)
 - Wednesday lecture: quiz 10 and course wrap up
+    - Any late HWs accepted by Wednesday night! 
 
 
 ------------------------------------------------------------------------
@@ -156,9 +157,13 @@ $H_a$: The two variables are dependent.
 
 ------------------------------------------------------------------------
 
-## Eyesight Example {.smaller}
+## Eyesight Example
+
+::: {style="font-size:0.7em;"}
 
 Near-sightedness typically develops during the childhood years. [Quinn, Shin, Maguire, and Stone (1999)](https://www.nature.com/articles/20094) explored whether there is a relationship between the type of light children were exposed to at night and their eye health. Data was collected via questionnaires filled out by the children's parents at a university pediatric ophthalmology clinic.
+
+:::
 
 ::: fragment
 
@@ -199,7 +204,7 @@ ggplot(data = eye_data,
 
 :::
 
-::: {.fragment .nonincremental}
+::: {.fragment .nonincremental style="font-size:0.7em;"}
 
 - **Discuss with Neighbors**: 
     - Does there appear to be a relationship/dependence?
@@ -243,7 +248,7 @@ table(eye_data$Eye, eye_data$Lighting) %>%
 ```
 :::
 
-::: column
+::: {.column .fragment}
 #### Expected Sample Table
 
 **Question**: If $H_0$ were correct, is this the table that we'd expect to see?
@@ -434,10 +439,10 @@ Want the test statistic to quantify the difference between the observed table an
 ::: column
 |        |   dark |  night |  room | Sum |
 |:-------|-------:|-------:|------:|----:|
-| Far    |  32.68 |  44.08 | 14.25 |  91 |
-| Near   |  49.19 |  66.35 | 21.45 | 137 |
-| Normal |  90.13 | 121.57 | 39.30 | 251 |
-| Sum    | 172.00 | 232.00 | 75.00 | 479 |
+| Far    |  33 |  44 | 14 |  91 |
+| Near   |  49 |  66 | 23 | 137 |
+| Normal |  90 | 122 | 39 | 251 |
+| Sum    | 172 | 232 | 75 | 479 |
 :::
 :::
 
@@ -537,6 +542,8 @@ visualize(null_dist) + theme_bw(base_size = 16)
 
 ### The Null Distribution: Simulation-based
 
+::: {.nonincremental}
+
 **Make key observations about the distribution with your neighbor(s)**:
 
 - What's the smallest possible value? Does this make sense?
@@ -546,6 +553,8 @@ visualize(null_dist) + theme_bw(base_size = 16)
 - Is our observed test statistic of 56.5 unusual?
 
 - Guess the p-value given our test statistic.
+
+:::
 
 ::: columns
 
@@ -581,7 +590,7 @@ countdown::countdown(3)
 
 ------------------------------------------------------------------------
 
-### Approximating the Null Distribution
+### Theory-based Approximation to the Null Distribution
 
 If there are at least 5 observations in each cell, then our test statistic approximately follows a particular distribution:
 
@@ -649,12 +658,41 @@ ggplot(data = eye_data,
 
 - Spend a few minutes reflecting on past quizzes (feel free to open up Gradescope)
 
+::: {.fragment .nonincremental}
+
+::::: columns
+
+::: column
+
+- **Quiz 1**: Data Viz + Summary Stats
+- **Quiz 2**: Data Wrangling + Probability
+- **Quiz 3**: Sampling, Study Design, SLR
+- **Quiz 4**: Multiple Linear Regression
+- **Quiz 5**: Sampling + Bootstrap Dists
+
+:::
+
+::: column
+
+- **Quiz 6**: Confidence Intervals (Simulation)
+- **Quiz 7**: Hypothesis Testing (Simulation)
+- **Quiz 8**: Random Variables
+- **Quiz 9**: Theory-Based Inference
+
+:::
+
+:::::
+
+:::
+
+
 - Slack message Megan with 2 topics or questions you would most like covered during in-class review
 
 ```{r}
 #| echo: false
 countdown::countdown(5)
 ```
+
 
 
 

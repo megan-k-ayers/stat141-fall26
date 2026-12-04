@@ -77,7 +77,7 @@ penguins$species <- factor(penguins$species,levels=c("Chinstrap","Gentoo","Adeli
 
 - Quiz 10
 
-- Highlights from questions of the day 
+- Data viz and analyses from questions of the day 
 
 ------------------------------------------------------------------------
 
