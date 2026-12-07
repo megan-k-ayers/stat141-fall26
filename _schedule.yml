@@ -1,5 +1,5 @@
 scheduled-docs:
-  draft-after: 12/4/26
+  draft-after: 12/9/26
   timezone: "-08:00"
   autonav:
     hybrid:
@@ -588,19 +588,25 @@ scheduled-docs:
           date: 12/07/26
           docs:
             - type: Slides
-              href: slides/lecture38_course-wrapup.qmd
+              href: slides/lecture38_only-one-test.qmd
+            - type: Study guide
+              href: handouts/studyguide.pdf
         - topic: "Lab on TUESDAY: Final Exam Review"
           display-date: Tuesday, Dec 8
           date: 12/08/26
           docs:
-             - type: Review Exercises
-               href: in_class/lab_review_session.pdf
+             # - type: Slides
+             #   href: slides/labslides12.qmd
+             # - type: Review Exercises
+             #   href: handouts/review_session.pdf
+             # - type: Review Exercises (Solutions)
+             #   href: handouts/review_session_solutions.pdf
         - topic: "Quiz 10 in class | Wrap Up"
           display-date: Wednesday, Dec 9
           date: 12/09/26
           docs:
-            - type: Slides
-              href: slides/lecture39_exam-review.qmd
+            # - type: Slides
+            #   href: slides/lecture39_exam-review.qmd
       resources:
             - 'Submit assignment 11 (due **WEDNESDAY** 12/09 at 9am)'
             - 'Take Quiz 10 during **lecture on Wednesday**'

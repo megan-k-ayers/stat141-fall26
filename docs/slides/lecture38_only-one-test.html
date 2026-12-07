@@ -10,7 +10,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.8.25">
 
-  <title>STAT 141 – The Big Picture</title>
+  <title>STAT 141 – Course Wrap-Up</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -189,8 +189,8 @@
       margin-right: 0; 
     }
   </style>
-  <link href="../site_libs/countdown-0.6.0/countdown.css" rel="stylesheet">
-  <script src="../site_libs/countdown-0.6.0/countdown.js"></script>
+  <script src="../site_libs/kePrint-0.0.1/kePrint.js"></script>
+  <link href="../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -200,9 +200,9 @@
 <section class="slide level2">
 
 <div class="columns">
-<div class="column center" style="width:50%;">
+<div class="column center" style="width:55%;">
 <p><img data-src="img/DAW.jpeg" style="width:90.0%"></p>
-</div><div class="column center" style="width:50%;">
+</div><div class="column center" style="width:45%;">
 <p><br></p>
 <p><span class="custom-title">The Big Picture</span></p>
 <p><br> <br></p>
@@ -213,7 +213,7 @@
 <section id="announcementsreminders" class="slide level2">
 <h2>Announcements/Reminders</h2>
 <ul>
-<li class="fragment"><p>Tuesday has become Thursday</p></li>
+<li class="fragment"><p>Lab meeting tomorrow, quiz 10 on Weds</p></li>
 <li class="fragment"><p>Reading week office hours</p></li>
 <li class="fragment"><p>Exam logistics</p>
 <ul>
@@ -227,32 +227,86 @@
 <section id="goals-for-today" class="slide level2">
 <h2>Goals for today</h2>
 <ul>
-<li class="fragment"><p>Course evaluations</p></li>
 <li class="fragment"><p>“There is only one test”</p></li>
 <li class="fragment"><p>Reflect on the big picture of learning from data using probability, statistics, and <code>R</code></p></li>
+<li class="fragment"><p>Course evaluations</p></li>
 </ul>
 </section>
-<section>
-<section id="course-evaluations" class="title-slide slide level1 center">
-<h1>Course Evaluations</h1>
-
-</section>
 <section class="slide level2">
 
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="img/NewCourseEvalKeynote_Alison Crocker Slide.jpg" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
+<h3 id="when-to-use-which-test-statistic">When to use which test statistic</h3>
+<p><br></p>
+<div class="fragment">
+<div class="cell" data-layout-align="center" data-tbl-cap-location="bottom">
+<div id="tbl-inference" class="cell quarto-float quarto-figure quarto-figure-center" data-tbl-cap-location="bottom" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl">
+<div aria-describedby="tbl-inference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table do-not-create-environment cell caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Response variable
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; border-right: 1px solid;">Explanatory variable</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Categorical</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Quantitative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; border-right: 1px solid; border-right: 1px solid;">None</td>
+<td style="text-align: center;">Single proportion</td>
+<td style="text-align: center;">Single mean</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 1px solid; border-right: 1px solid;">Categorical (2 levels)</td>
+<td style="text-align: center;">Diff. in proportions</td>
+<td style="text-align: center;">Diff. in means</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 1px solid; border-right: 1px solid;">Categorical (&gt;2 levels)</td>
+<td style="text-align: center;">Chi-squared</td>
+<td style="text-align: center;">ANOVA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 1px solid; border-right: 1px solid;">1 Quantitative</td>
+<td style="text-align: center;">N/A (take STAT 243)</td>
+<td style="text-align: center;">Simple linear regression</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 1px solid; border-right: 1px solid;">Multiple variables</td>
+<td style="text-align: center;">N/A (take STAT 243)</td>
+<td style="text-align: center;">Multiple linear regression</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-inference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Choosing an inference procedure
+</figcaption>
 </figure>
 </div>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_8e79095a" minutes="15" seconds="0" update-every="1" tabindex="0" style="right:0;bottom:0;"></countdown-timer>
 </div>
 </div>
 </section>
+<section>
+<section id="there-is-only-one-test" class="title-slide slide level1 center">
+<h1>“There is only one test”</h1>
+
+</section>
 <section class="slide level2">
 
-<h3 id="there-is-only-one-test">“There is only one test”</h3>
+<h3 id="there-is-only-one-test-1">“There is only one test”</h3>
 <p><br></p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -265,12 +319,17 @@
 <h2>Learning Outcomes</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p><img data-src="img/DAW.jpeg"></p>
+<p><img data-src="img/DAW_prev.jpeg" style="width:90.0%"></p>
 </div><div class="column" style="width:45%;">
 <p><br><br><br></p>
 <ul>
 <li class="fragment"><p>Think back to your week 1 self</p></li>
-<li class="fragment"><p>Since then, we’ve learned skills to work with data, draw conclusions from data, and critically engage in the entire data analysis process!</p></li>
+<li class="fragment"><p>Since then, we’ve learned skills to:</p>
+<ul>
+<li class="fragment">work with data</li>
+<li class="fragment">draw conclusions from data</li>
+<li class="fragment">critically engage in the entire data analysis process</li>
+</ul></li>
 </ul>
 </div></div>
 </section>
@@ -278,7 +337,7 @@
 <h2>Learning Outcomes</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p><img data-src="img/DAW.jpeg"></p>
+<p><img data-src="img/DAW_prev.jpeg" style="width:90.0%"></p>
 </div><div class="column" style="width:45%;">
 <p><strong>Exploration &amp; Visualization</strong></p>
 <p>Over the semester we’ve learned how to…</p>
@@ -296,24 +355,7 @@
 <h2>Learning Outcomes</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p><img data-src="img/DAW.jpeg"></p>
-</div><div class="column" style="width:45%;">
-<p><strong>Data Wrangling</strong></p>
-<p>Over the semester we’ve learned how to…</p>
-<div class="fragment">
-<ul>
-<li>Perform data wrangling operations in <code>R</code></li>
-<li>Calculate statistics from data</li>
-<li>Resample data to create bootstrap, null, sampling distributions</li>
-</ul>
-</div>
-</div></div>
-</section>
-<section id="learning-outcomes-3" class="slide level2">
-<h2>Learning Outcomes</h2>
-<div class="columns">
-<div class="column" style="width:55%;">
-<p><img data-src="img/DAW.jpeg"></p>
+<p><img data-src="img/DAW_prev.jpeg" style="width:90.0%"></p>
 </div><div class="column" style="width:45%;">
 <p><strong>Data Acquisition</strong></p>
 <p>Over the semester we’ve learned how to…</p>
@@ -326,11 +368,28 @@
 </div>
 </div></div>
 </section>
+<section id="learning-outcomes-3" class="slide level2">
+<h2>Learning Outcomes</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="img/DAW_prev.jpeg" style="width:90.0%"></p>
+</div><div class="column" style="width:45%;">
+<p><strong>Data Wrangling</strong></p>
+<p>Over the semester we’ve learned how to…</p>
+<div class="fragment">
+<ul>
+<li>Perform data wrangling operations in <code>R</code></li>
+<li>Calculate statistics from data</li>
+<li>Resample data to create bootstrap, null, sampling distributions</li>
+</ul>
+</div>
+</div></div>
+</section>
 <section id="learning-outcomes-4" class="slide level2">
 <h2>Learning Outcomes</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p><img data-src="img/DAW.jpeg"></p>
+<p><img data-src="img/DAW_prev.jpeg" style="width:90.0%"></p>
 </div><div class="column" style="width:45%;">
 <p><strong>Modeling &amp; Inference</strong></p>
 <p>Over the semester we’ve learned how to…</p>
@@ -347,7 +406,7 @@
 <h2>Learning Outcomes</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p><img data-src="img/DAW.jpeg"></p>
+<p><img data-src="img/DAW_prev.jpeg" style="width:90.0%"></p>
 </div><div class="column" style="width:45%;">
 <p><strong>Question Formulation</strong></p>
 <p>Over the semester we’ve learned how to…</p>
@@ -364,7 +423,7 @@
 <h2>Learning Outcomes</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p><img data-src="img/DAW.jpeg"></p>
+<p><img data-src="img/DAW_prev.jpeg" style="width:90.0%"></p>
 </div><div class="column" style="width:45%;">
 <p><strong>Communicating Findings</strong></p>
 <p>Over the semester we’ve learned how to…</p>
@@ -380,21 +439,34 @@
 <section id="statistical-thinking" class="slide level2">
 <h2>Statistical Thinking</h2>
 <ul>
-<li>Software like <code>R</code> makes it incredibly easy to perform statistical analyses and tests and abstract away the details.</li>
+<li>Software like <code>R</code> can make it incredibly easy to perform statistical analyses and tests while abstracting away the details and assumptions.</li>
 </ul>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">t.test</span>(response <span class="sc">~</span> group, <span class="at">data =</span> df)  <span class="co"># Inference for difference-in-means</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <ul>
-<li class="fragment">There is deep theory, and, strong assumptions about the underlying data behind one-liners like this. In this course we’ve discussed:
+<li class="fragment">Statistical thinking goes beyond memorizing these kinds of functions! We went much deeper this semester and learned about…
 <ul>
 <li class="fragment">Tools to understand the underlying <strong>probability theory</strong> being employed</li>
 <li class="fragment">The <strong>conditions</strong> required for tests and analyses to be valid, and <strong>how we can check them</strong> using data wrangling, visualization, and context on the data collection process</li>
 <li class="fragment"><strong>Simulation-based methods as alternatives</strong> when some conditions aren’t met</li>
-<li class="fragment">How to <strong>responsibly interpret p-values</strong> and what kinds of conclusions are reasonable given the data context</li>
+<li class="fragment">How to <strong>responsibly interpret results (regression coefficients, p-values, and confidence intervals)</strong>, and what kinds of conclusions are reasonable given the data context</li>
 </ul></li>
 </ul>
+</section></section>
+<section>
+<section id="course-evaluations" class="title-slide slide level1 center">
+<h1>Course Evaluations</h1>
+
+</section>
+<section class="slide level2">
+
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/NewCourseEvalKeynote_Alison Crocker Slide.jpg" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
+</figure>
+</div>
 
 
 </section></section>

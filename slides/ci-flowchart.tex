@@ -1,0 +1,97 @@
+% Confidence interval flowchart, built step by step.
+% Compiles to a multi-page PDF: page n shows everything up to build step n.
+% Every page has the same bounding box, so the pages can be stacked as fragments.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1em, nosep, label=\textbullet}
+\usetikzlibrary{positioning, arrows.meta}
+
+\definecolor{semethod}{RGB}{150, 40, 140}  % purple
+\definecolor{pctmethod}{RGB}{25, 155, 205}  % blue
+
+\newcommand{\SEhat}{\ensuremath{\widehat{SE}}}
+
+% Number of build steps (one PDF page each)
+\newcommand{\laststep}{7}
+
+\tikzset{
+  % from=n : hidden (but still taking up space) until build step n
+  from/.code={\ifnum\step<#1\relax
+      \tikzset{opacity=0, draw opacity=0, fill opacity=0, text opacity=0}\fi},
+  box/.style={draw, line width=1pt, align=left, inner sep=5pt, font=\huge},
+  sebox/.style={box, draw=semethod, text=semethod},
+  pctbox/.style={box, draw=pctmethod, text=pctmethod},
+  arr/.style={-{Stealth[length=3mm, width=2.5mm]}, line width=1.5pt},
+  lab/.style={midway, sloped, above, font=\LARGE\bfseries},
+}
+
+\begin{document}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\foreach \step in {1,...,\laststep}{%
+\begin{tikzpicture}
+
+  % ---- Step 1: title ----
+  \node[font=\Huge\bfseries, from=1] (title) at (0,0) {Confidence Intervals};
+
+  % ---- Step 2: SE method ----
+  \node[sebox, from=2, anchor=north] (se) at (-12.0,-2.5)
+    {(statistic) $\pm$ (critical value) $\cdot$ \SEhat};
+  \draw[arr, semethod, from=2] (title.south) -- (se.north)
+    node[lab, from=2, text=semethod] {SE Method};
+
+  % ---- Step 3: SE method, theory ----
+  \node[sebox, from=3, text width=16.5cm, anchor=north] (setheory) at (-10.5,-13)
+   {\colorbox{gray!20}{\parbox{\dimexpr\linewidth-2\fboxsep}{\itshape [Only if TBI conditions are met for the statistic!]}}
+    Use the \textbf{central limit theorem} to calculate:
+     \begin{itemize}
+       \item \SEhat \ using a formula \ (ex.\ $\sqrt{\tfrac{\widehat{p}(1-\widehat{p})}{n}}$\, for a proportion)
+       \item Critical values from \emph{standardized} distributions
+             \begin{itemize} \item Ex.\ $z^*$ from $\mathit{Normal}(0,1)$ or $t^*$ from $\mathit{t}(n-1)$ \item Use \texttt{qt()} or \texttt{qnorm()} \ to get these in \texttt{R} \end{itemize}
+     \end{itemize}};
+  \draw[arr, semethod, from=3] (se.south) -- (setheory.north)
+    node[lab, from=3, text=semethod] {Theory};
+
+  % ---- Step 4: SE method, simulation ----
+  \node[sebox, from=4, text width=14.5cm, anchor=north] (sesim) at (-2,-6)
+    {\colorbox{gray!30}{\parbox{\dimexpr\linewidth-2\fboxsep}{\itshape [Only if bootstrap distribution is bell-shaped!]}}
+     \begin{itemize}
+       \item \textbf{Bootstrap} from your sample, use the standard deviation
+             of the bootstrap distribution as \SEhat
+       \item Use $t$-distribution approximation for critical values
+     \end{itemize}};
+  \draw[arr, semethod, from=4] (se.south) -- (sesim.north)
+    node[lab, from=4, text=semethod] {Simulation};
+
+  % ---- Step 5: percentile method ----
+  \node[pctbox, from=5, text width=18.5cm, anchor=north] (pct) at (12.1,-2.5)
+    {Take quantiles of your \textbf{approximate sampling distribution}
+     (ex. the 0.05 and 0.95 quantiles for a 90\% CI)};
+  \draw[arr, pctmethod, from=5] (title.south) -- (pct.north)
+    node[lab, from=5, text=pctmethod] {Percentile method};
+
+  % ---- Step 6: percentile method, theory ----
+  \node[pctbox, from=6, text width=23cm, anchor=north] (pcttheory) at (11,-13.5)
+  {\colorbox{gray!30}{\parbox{\dimexpr\linewidth-2\fboxsep}{\itshape [For a non-standardized statistic, only if TBI conditions are met for it!]}}
+    Use the \textbf{central limit theorem to approximate the sampling distribution}
+     \begin{itemize}
+       \item Ex.\ use \texttt{ \LARGE qnorm(c(0.05, 0.95), p\_hat, sqrt(p\_hat*(1-p\_hat)/n))} 
+             to calculate quantiles from a sample proportion's theoretical sampling distribution
+       \item Note: This gives the same interval as the theory-based SE method
+     \end{itemize}};
+  \draw[arr, pctmethod, from=6] (pct.south) -- (pcttheory.north)
+    node[lab, from=6, text=pctmethod] {Theory};
+
+  % ---- Step 7: percentile method, simulation ----
+  \node[pctbox, from=7, text width=8.5cm, anchor=north] (pctsim) at (18,-6.4)
+    {Use \textbf{bootstrapping to approximate the sampling distribution}
+     \begin{itemize}
+       \item Use \texttt{quantile()} to calculate quantiles of your bootstrap distribution
+     \end{itemize}};
+  \draw[arr, pctmethod, from=7] (pct.south) -- (pctsim.north)
+    node[lab, from=7, text=pctmethod] {Simulation};
+
+\end{tikzpicture}}
+\end{document}

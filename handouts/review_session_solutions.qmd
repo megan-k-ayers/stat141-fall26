@@ -1,0 +1,337 @@
+---
+title: "Exam Review Problems (Solutions)"
+format: pdf
+header-includes:
+  - \AtBeginDocument{\fontsize{9pt}{11pt}\selectfont}
+  - \usepackage{titling}
+  - \setlength{\droptitle}{-40pt}
+  - \pretitle{\begin{center}\normalsize}
+  - \posttitle{\end{center}\vspace{-25pt}}
+  - \preauthor{\begin{center}\small}
+  - \postauthor{\end{center}\vspace{-50pt}}
+  - \predate{\begin{center}\small}
+  - \postdate{\end{center}}
+  - \setlength{\thanksmarkwidth}{0pt}
+---
+
+## Q1: Theory-based inference
+
+Suppose we want to evaluate how frequent cigarette smoking relates to respiratory health. [We study a randomly sampled group of cigarette smokers and a randomly sampled group of individuals who never smoke.](https://pubmed.ncbi.nlm.nih.gov/37044158/) Our response variable in both groups measures "forced expiratory volume" (FEV1), which is an indicator of lung function (where a higher number indicates better health). The following chunk shows the results of our study:
+
+```{r echo=T, eval=F}
+our_sample %>% group_by(group) %>% 
+  summarize(avg_fev1 = mean(fev1), sd_fev1 = sd(fev1), n = n())
+```
+```{r echo=F, message=F}
+options(width = 100)
+library(tidyverse)
+data.frame(group = c("cig. smoker", "never smoker"), avg_fev1 = c(83, 92), sd_fev1 = c(18.9, 13.4), n = c(32, 34))
+```
+
+We would like to perform a **theory-based** hypothesis test to assess whether there is evidence that there is *\underline{some difference} in average FEV1 outcomes* between groups. 
+
+\vspace{0.5cm}
+
+**a.** What are the formal hypotheses that we should use in our hypothesis test? *Your hypotheses should be mathematical statements involving clearly specified parameters.* 
+
+Let $\mu_{cs}$ be the population average FEV1 among cigarette smokers, and let $\mu_{ns}$ be the population average FEV1 among never smokers.
+
+$$H_0: \mu_{cs} - \mu_{ns} = 0$$
+
+$$H_a: \mu_{cs} - \mu_{ns} \neq 0$$
+
+
+\vspace{0.5cm}
+
+
+**b.** What is the observed test statistic?
+
+$$\dfrac{\overline{x}_{cs} - \overline{x}_{ns}}{\sqrt{\dfrac{s_{cs}^2}{n_{cs}} + \dfrac{s_{ns}^2}{n_{ns}}}} = \dfrac{83-92}{\sqrt{\dfrac{18.9^2}{32} + \dfrac{13.4^2}{34}}} = -2.22$$
+Calculate in `R`: `(83 - 92)/sqrt(18.9^2/32 + 13.4^2/34)`
+
+
+\vspace{0.5cm}
+
+
+
+**c.** Write out the approximate theory-based null distribution for your statistic from (b).
+
+
+$$t(\min(n_{cs}, n_{ns}) - 1) = t(31)$$
+
+\vspace{0.5cm}
+
+**d.** Suppose that we get a corresponding p-value of about 0.034. Using this p-value and your observed test statistic, sketch the null distribution, indicating the center value, the approximate location of your test statistic, and the area corresponding to the p-value.
+
+```{r, echo=F, eval=T, message=F}
+ggplot(data.frame(x = c(-4, 4)), aes(x)) +
+  stat_function(fun = dt, args = list(df = 31)) +
+  stat_function(fun = dt, args = list(df = 31), xlim = c(2.22, 4),
+                geom = "area", fill = "steelblue", alpha = 0.5) +
+  stat_function(fun = dt, args = list(df = 31), xlim = c(-4, -2.22),
+                geom = "area", fill = "steelblue", alpha = 0.5) +
+  geom_vline(xintercept = -2.22, color = "red") +
+  labs(title = "Null distribution t(df = 31)", x = "t", y = "Density") +
+  theme_minimal()
+```
+
+
+- The red line indicates our test statistic (unless you defined the difference in means the opposite way, in which case it would be at 2.22). 
+- The blue shaded area under the curve corresponds to our p-value.
+
+\vspace{0.5cm}
+
+
+
+**e.** The relevant critical value for a 90% confidence interval for our parameter is $t^*$ = 1.696. Write down an equation for the 90% confidence interval using the SE method. 
+
+
+$$(\overline{x}_{cs} - \overline{x}_{ns}) \pm t^* \cdot \widehat{SE}$$
+$$(\overline{x}_{cs} - \overline{x}_{ns}) \pm t^*  \cdot \sqrt{\dfrac{s_{cs}^2}{n_{cs}} + \dfrac{s_{ns}^2}{n_{ns}}}$$ 
+$$(83-92) \pm 1.696  \cdot \sqrt{\dfrac{18.9^2}{32} + \dfrac{13.4^2}{34}}$$ 
+
+```{r}
+(83-92) - 1.696 * sqrt(18.9^2/32 + 13.4^2/34)
+(83-92) + 1.696 * sqrt(18.9^2/32 + 13.4^2/34)
+```
+
+
+
+\vspace{0.5cm}
+
+
+**f.** What condition(s) need to be met for us to trust our theory-based inference here? Do those conditions appear to have been met? 
+
+We need $n_1 \geq 30$ and $n_2 \geq 30$, or both populations normally distributed. Since both samples have over 30 participants, that condition is met. We also need independent samples. Since the problem states that both were formed separately via random sampling, there doesn't seem to be evidence that the samples are not independent.
+
+\vspace{0.5cm}
+
+
+**g.** What code could we have written to calculate the p-value from (d) and the critical value from (e)?
+
+For the p-value:
+
+```{r}
+test_stat <- (83 - 92)/sqrt(18.9^2/32 + 13.4^2/34)
+pt(test_stat, 31)*2  # Works because test_stat is negative
+(1 - pt(abs(test_stat), 31))*2  # Always works
+```
+
+For the critical value:
+
+```{r}
+qt(0.95, 31)
+```
+
+
+
+\newpage
+
+
+## Q2: Probability
+
+David loves Labrador retrievers. On a Saturday, there is a 10% chance that he will see a Labrador retriever on his morning walk in the canyon (event $A$). *If he sees a Labrador retriever*, then there is a 99% chance that David will be in a good mood that day. *If he does not see a Labrador retriever*, there is still an 80% chance he will be in a good mood that day. Assume that David only has two moods: a good mood (event $B$) or a bad mood ($B^c$).
+
+**a.** What is the probability that David is in a good mood on Saturday? *(Do not simplify your algebra.)*
+
+$$P(B) = P(B|A)P(A) + P(B|A^c)P(A^c)$$
+$$P(B) = 0.99\cdot0.1 + 0.8\cdot0.9$$
+$$P(B) = 0.819$$
+
+
+\vspace{0.5cm}
+
+**b.** Given that David is in a **bad mood** on Saturday, what is the probability that he saw a Labrador retriever? *(Do not simplify your algebra.)*
+
+$$P(A|B^c) = \dfrac{P(B^c | A)P(A)}{P(B^c)}$$
+$$P(A|B^c) = \dfrac{0.01 \cdot 0.1}{1 - 0.819}$$
+$$P(A|B^c) = 0.00552$$
+
+\vspace{2cm}
+
+
+## Q3: Random variables
+
+**a.** Suppose $X$ is Normally distributed with mean 230 and standard deviation 80. What is the distribution of $\frac{X - 230}{80}$?
+
+Subtracting the mean and dividing by the standard deviation of a Normal random variable standardizes it, so $$\frac{X - 230}{80} \sim Normal(0, 1)$$. This is also called the "standard normal".
+
+\vspace{0.5cm}
+
+
+**b.** What quantity does `pnorm(170, 230, 80)` correspond to? Write it down using probability notation and sketch a picture. *This a question about what the quantity represents, not the numeric value.*
+
+$P(X \leq 170)$ where $X \sim Normal(230, 80).$
+
+
+
+\vspace{0.5cm}
+
+**c.** What quantity does `qnorm(0.25, 230, 80)` correspond to? Write it down using probability notation and sketch a picture.
+
+This finds $q$ such that $P(X \leq q) = 0.25$ where $X \sim Normal(230, 80).$ In other words, this finds the first quartile of $X$.
+
+
+\vspace{0.5cm}
+
+
+**d.** Suppose $X$ measures the lifetime count of Commons cookies eaten by a randomly selected Reed senior. Assume that approximately $X \sim Normal(230, 80)$. Suppose we randomly select a senior who says they've eaten 310 Commons cookies during their time at Reed. What is the z-score for the value? How should we interpret it? 
+
+- The z-score is $\dfrac{310-230}{80} = 1.$
+- This z-score indicates that this senior has eaten 1 standard deviation more cookies than average.
+
+\newpage
+
+## Q4: Linear regression (equal vs varying slopes)
+
+**Penguins**!! We build two penguin models that predict `bill_len` using `bill_dep` and `species`. One enforces equal slopes, the other allows varying slopes.
+
+```{r message=FALSE}
+# library(palmerpenguins)
+library(moderndive)
+same_slope <- lm(bill_len ~ bill_dep + species, penguins)
+get_regression_table(same_slope) %>% as.data.frame()
+
+diff_slope <- lm(bill_len ~ bill_dep * species, penguins)
+get_regression_table(diff_slope) %>% as.data.frame()
+```
+
+**a.** Write out the fitted model equations for both models. Draw a rough sketch of how these variables are used to predict the response.
+
+$$
+\widehat{y}_{equal} = 13.216 + 1.394 \cdot x_{\text{Bill Depth}} + 9.939 \cdot  x_{\text{Species:Chinstrap}} + 13.403 \cdot x_{\text{Species:Gentoo}}
+$$
+
+$$
+\begin{aligned}
+\widehat{y}_{diff} =\; & 23.068 + 0.857 \cdot x_{\text{Bill Depth}} -9.640	 \cdot  x_{\text{Species:Chinstrap}} -5.839	 \cdot x_{\text{Species:Gentoo}} + \\
+& 1.065 \cdot x_{\text{Species:Chinstrap}} \cdot x_{\text{Bill Depth}} + 1.164 \cdot x_{\text{Species:Gentoo}} \cdot x_{\text{Bill Depth}}
+\end{aligned}
+$$
+
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+library(patchwork)
+gg1 <- ggplot(penguins, aes(x = bill_dep, y = bill_len, color = species)) +
+  geom_point(size = 1) + 
+  geom_parallel_slopes(se = FALSE, fullrange = TRUE) + 
+  scale_color_manual(values = c("steelblue",
+                               "goldenrod", 
+                               "plum3")) +
+  ggtitle("Equal slopes") +
+  theme_bw() 
+gg2 <- ggplot(penguins, aes(x = bill_dep, y = bill_len, color = species)) +
+  geom_point(size = 1) + 
+  geom_smooth(method = "lm", se = FALSE, fullrange = TRUE) + 
+  scale_color_manual(values = c("steelblue",
+                               "goldenrod", 
+                               "plum3")) +
+  ggtitle("Varying slopes") +
+  theme_bw() 
+
+gg1 + gg2 + plot_layout(guides = "collect") & ylim(30, 62)
+
+```
+
+
+
+\vspace{0.5cm}
+
+**b.** For each model, write the implied regression line specifically for Gentoo penguins.
+
+$$
+\begin{aligned}
+\widehat{y}_{equal, G} =\;& 13.216 + 1.394 \cdot x_{\text{Bill Depth}} + 13.403 \\
+=\;& 26.619 + 1.394 \cdot x_{\text{Bill Depth}}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\widehat{y}_{diff, G} =\; & 23.068 + 0.857 \cdot x_{\text{Bill Depth}} -5.839	  +  1.164  \cdot x_{\text{Bill Depth}} \\
+=\; & 17.229 + 2.021 \cdot x_{\text{Bill Depth}}
+\end{aligned}
+$$
+
+
+\vspace{0.5cm}
+
+**c.** How is the interpretation of the coefficient for `species: Chinstrap` different between the two models? Formally state both interpretations.
+
+- *In the equal slopes model*: We expect/predict Chinstrap penguins to have bill lengths that are 9.939mm *longer* on average than Adelie penguins, *holding bill depth constant*. 
+- *In the varying slopes model*: We expect/predict Chinstrap penguins to have bill lengths that are 9.640mm *shorter* on average than Adelie penguins, *when bill depth is 0*. 
+
+\vspace{0.5cm}
+
+**d.** How is the interpretation of the coefficient for `bill_dep` different between the two models? Formally state both interpretations.
+
+- *In the equal slopes model*: We expect/predict bill length to increase by 1.394mm on average when bill depth increases by 1mm, *holding species constant*. 
+- *In the varying slopes model*: We expect/predict *Adelie penguin* bill length to increase by 0.857mm on average when bill depth increases by 1mm. 
+
+
+\newpage
+
+
+## Q5: Data wrangling 
+
+
+### Pseudo-code practice
+
+```{r echo=F}
+head(penguins)
+```
+
+**Write pseudo-code to**: Remove rows where either `body_mass` or `sex` is missing, and investigate whether there are differences in median `body_mass` or `bill_len` by `sex` within the same `species`. Order the result by species. 
+
+\vspace{0.5cm}
+
+**Example pseudo-code to write as your response**:
+
+1. Use `filter()` to remove rows of `penguins` where either `body_mass` or `sex` are NA.
+2. Use `group_by(sex, species)` to do the following computation for male and female penguins within each `species.`
+3. Use `summarize()` to calculate the median `body_mass` and median `bill_len` within each species-sex group.
+4. Use `arrange(species)` to order the result by species.
+
+\vspace{0.5cm}
+
+**Actual code, which you could alternatively write as your response**:
+
+```{r warning=F, message=F}
+penguins %>%
+  filter(!is.na(body_mass), !is.na(sex)) %>%
+  group_by(sex, species) %>%
+  summarize(med_mass = median(body_mass),
+            med_len = median(bill_len)) %>%
+  arrange(species)
+```
+
+\newpage
+
+### Explaining code
+
+```{r, warning=F, message=F, eval=F}
+penguins %>%
+  filter(!is.na(sex),
+         island %in% c("Biscoe", "Dream")) %>%
+  count(species, island, sex) %>%
+  group_by(species, island) %>%
+  mutate(prop = n / sum(n)) %>%
+  arrange(species, island, sex)
+```
+
+**Explain what each line of code does in context, and sketch what the final data frame would look like.** Reminder that there are 3 different species in `penguins`: Adelies, Gentoos, and Chinstraps.
+
+1. Keep rows where `sex` is not missing and where penguins are either on the Dream or Biscoe islands.
+2. Get counts of how many penguins on each island broken down by sex and species.
+3. For each species on each island, calculate the proportion of male and female penguins.
+4. Sort the result by species, island, and sex.
+
+```{r, warning=F, message=F, eval=T, echo=F}
+penguins %>%
+  filter(!is.na(sex),
+         island %in% c("Biscoe", "Dream")) %>%
+  count(species, island, sex) %>%
+  group_by(species, island) %>%
+  mutate(prop = n / sum(n)) %>%
+  arrange(species, island, sex)
+```
+

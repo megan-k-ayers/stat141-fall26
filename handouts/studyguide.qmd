@@ -32,7 +32,7 @@ Consider attending office hours, posting to the Slack channel, and collaborating
 - What summary statistics are relevant or helpful for interpreting boxplots? Histograms?
 - What are the elements of the grammar of graphics, and: 
     - What purpose does each serve?
-    - How do we control these when we make `ggplot`s? 
+    - How do we control these in `R` when we make `ggplot`s? 
 
 ## Data Wrangling
 

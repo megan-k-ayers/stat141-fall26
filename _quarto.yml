@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: docs
+  pre-render: bash slides/build-ci-flowchart.sh
   render:
     - "*.qmd"
     - "!exams/"

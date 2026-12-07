@@ -1,7 +1,7 @@
 ---
-pagetitle: "The Big Picture"
+pagetitle: "Course Wrap-Up"
 editor: source
-draft: true
+draft: false
 format: 
   revealjs:
     chalkboard: true
@@ -40,24 +40,14 @@ library(tufte)
 library(gridExtra)
 library(kableExtra)
 
-theme_set(theme_bw())
-theses<-read_csv("Data/theses.csv") %>% 
-  filter(division %in% c("ART","HSS","LL","MNS","PRPL")) %>% 
-  drop_na(n_pages, year)
-
-library(palmerpenguins)
-penguins <- penguins %>% drop_na()
-set.seed(4)
-penguins <- penguins[sample(1:333,100),]
-penguins$species <- factor(penguins$species,levels=c("Chinstrap","Gentoo","Adelie"))
 ```
 
 ::::: columns
-::: {.column .center width="50%"}
-![](img/DAW.jpeg){width="90%"}
+::: {.column .center width="55%"}
+![](img/DAW.jpeg){width=90%}
 :::
 
-::: {.column .center width="50%"}
+::: {.column .center width="45%"}
 <br>
 
 [The Big Picture]{.custom-title}
@@ -75,7 +65,7 @@ penguins$species <- factor(penguins$species,levels=c("Chinstrap","Gentoo","Adeli
 
 ## Announcements/Reminders
 
-- Tuesday has become Thursday
+- Lab meeting tomorrow, quiz 10 on Weds
 
 - Reading week office hours
 
@@ -90,23 +80,51 @@ penguins$species <- factor(penguins$species,levels=c("Chinstrap","Gentoo","Adeli
 
 ## Goals for today
 
-- Course evaluations
-
 - "There is only one test" 
 
 - Reflect on the big picture of learning from data using probability, statistics, and `R`
 
+- Course evaluations
 
-# Course Evaluations
 
 ------------------------------------------------------------------------
 
-![](img/NewCourseEvalKeynote_Alison Crocker Slide.jpg){width=75% fig-align="center"}
+### When to use which test statistic
+
+<br>
+
+::: fragment
 
 ```{r}
+#| label: tbl-inference
+#| tbl-cap: "Choosing an inference procedure"
 #| echo: false
-countdown::countdown(15)
+#| tbl-cap-location: bottom
+library(knitr)
+library(kableExtra)
+
+tab <- data.frame(
+  explanatory  = c("None", "Categorical (2 levels)", "Categorical (>2 levels)",
+                   "1 Quantitative", "Multiple variables"),
+  categorical  = c("Single proportion", "Diff. in proportions", "Chi-squared",
+                   "N/A (take STAT 243)", "N/A (take STAT 243)"),
+  quantitative = c("Single mean", "Diff. in means", "ANOVA",
+                   "Simple linear regression", "Multiple linear regression")
+)
+
+kable(tab,
+      col.names = c("Explanatory variable", "Categorical", "Quantitative"),
+      align = c("l", "c", "c")) %>%
+  kable_styling(full_width = FALSE) %>%
+  add_header_above(c(" " = 1, "Response variable" = 2)) %>%
+  column_spec(1, border_right = TRUE) %>%
+  column_spec(1, border_right = TRUE, include_thead = TRUE)
 ```
+
+
+:::
+
+# "There is only one test"
 
 ------------------------------------------------------------------------
 
@@ -126,7 +144,7 @@ countdown::countdown(15)
 
 ::: {.column width="55%"}
 
-![](img/DAW.jpeg)
+![](img/DAW_prev.jpeg){width=90%}
 
 :::
 
@@ -137,7 +155,10 @@ countdown::countdown(15)
 
 - Think back to your week 1 self
 
-- Since then, we've learned skills to work with data, draw conclusions from data, and critically engage in the entire data analysis process!
+- Since then, we've learned skills to:
+    - work with data
+    - draw conclusions from data
+    - critically engage in the entire data analysis process
 
 :::
 
@@ -151,7 +172,7 @@ countdown::countdown(15)
 
 ::: {.column width="55%"}
 
-![](img/DAW.jpeg)
+![](img/DAW_prev.jpeg){width=90%}
 
 :::
 
@@ -183,7 +204,38 @@ Over the semester we've learned how to...
 
 ::: {.column width="55%"}
 
-![](img/DAW.jpeg)
+![](img/DAW_prev.jpeg){width=90%}
+
+:::
+
+
+::: {.column width="45%"}
+
+**Data Acquisition**
+
+Over the semester we've learned how to...
+
+::: {.fragment .nonincremental}
+
+- Determine the data and study conditions necessary to conduct different analyses
+- Critically consider where our data comes from
+- Consider sampling strategies and study design when interpreting results
+
+:::
+
+:::
+
+::::
+
+------------------------------------------------------------------------
+
+## Learning Outcomes
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+![](img/DAW_prev.jpeg){width=90%}
 
 :::
 
@@ -207,37 +259,6 @@ Over the semester we've learned how to...
 ::::
 
 
-------------------------------------------------------------------------
-
-## Learning Outcomes
-
-:::: {.columns}
-
-::: {.column width="55%"}
-
-![](img/DAW.jpeg)
-
-:::
-
-
-::: {.column width="45%"}
-
-**Data Acquisition**
-
-Over the semester we've learned how to...
-
-::: {.fragment .nonincremental}
-
-- Determine the data and study conditions necessary to conduct different analyses
-- Critically consider where our data comes from
-- Consider sampling strategies and study design when interpreting results
-
-:::
-
-:::
-
-::::
-
 
 ------------------------------------------------------------------------
 
@@ -247,7 +268,7 @@ Over the semester we've learned how to...
 
 ::: {.column width="55%"}
 
-![](img/DAW.jpeg)
+![](img/DAW_prev.jpeg){width=90%}
 
 :::
 
@@ -279,7 +300,7 @@ Over the semester we've learned how to...
 
 ::: {.column width="55%"}
 
-![](img/DAW.jpeg)
+![](img/DAW_prev.jpeg){width=90%}
 
 :::
 
@@ -311,7 +332,7 @@ Over the semester we've learned how to...
 
 ::: {.column width="55%"}
 
-![](img/DAW.jpeg)
+![](img/DAW_prev.jpeg){width=90%}
 
 :::
 
@@ -340,7 +361,7 @@ Over the semester we've learned how to...
 
 ::: {.nonincremental}
 
-- Software like `R` makes it incredibly easy to perform statistical analyses and tests and abstract away the details.
+- Software like `R` can make it incredibly easy to perform statistical analyses and tests while abstracting away the details and assumptions.
 
 ```{r eval = F, echo = T}
 t.test(response ~ group, data = df)  # Inference for difference-in-means
@@ -350,12 +371,17 @@ t.test(response ~ group, data = df)  # Inference for difference-in-means
 
 <br>
 
-- There is deep theory, and, strong assumptions about the underlying data behind one-liners like this. In this course we've discussed:
+- Statistical thinking goes beyond memorizing these kinds of functions! We went much deeper this semester and learned about...
     - Tools to understand the underlying **probability theory** being employed
     - The **conditions** required for tests and analyses to be valid, and **how we can check them** using data wrangling, visualization, and context on the data collection process
     - **Simulation-based methods as alternatives** when some conditions aren't met
-    - How to **responsibly interpret p-values** and what kinds of conclusions are reasonable given the data context
+    - How to **responsibly interpret results (regression coefficients, p-values, and confidence intervals)**, and what kinds of conclusions are reasonable given the data context
 
 
+# Course Evaluations
+
+------------------------------------------------------------------------
+
+![](img/NewCourseEvalKeynote_Alison Crocker Slide.jpg){width=75% fig-align="center"}
 
 

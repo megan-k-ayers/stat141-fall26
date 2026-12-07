@@ -1,0 +1,222 @@
+---
+title: "Exam Review Problems"
+format: pdf
+header-includes:
+  - \AtBeginDocument{\fontsize{9pt}{11pt}\selectfont}
+  - \usepackage{titling}
+  - \setlength{\droptitle}{-40pt}
+  - \pretitle{\begin{center}\normalsize}
+  - \posttitle{\end{center}\vspace{-25pt}}
+  - \preauthor{\begin{center}\small}
+  - \postauthor{\end{center}\vspace{-50pt}}
+  - \predate{\begin{center}\small}
+  - \postdate{\end{center}}
+  - \setlength{\thanksmarkwidth}{0pt}
+---
+
+## Q1: Theory-based inference
+
+Suppose we want to evaluate how frequent cigarette smoking relates to respiratory health. [We study a randomly sampled group of cigarette smokers and a randomly sampled group of individuals who never smoke.](https://pubmed.ncbi.nlm.nih.gov/37044158/) Our response variable in both groups measures "forced expiratory volume" (FEV1), which is an indicator of lung function (where a higher number indicates better health). The following chunk shows the results of our study:
+
+```{r echo=T, eval=F}
+our_sample %>% group_by(group) %>% 
+  summarize(avg_fev1 = mean(fev1), sd_fev1 = sd(fev1), n = n())
+```
+```{r echo=F, message=F}
+options(width = 100)
+library(tidyverse)
+data.frame(group = c("cig. smoker", "never smoker"), avg_fev1 = c(83, 92), sd_fev1 = c(18.9, 13.4), n = c(32, 34))
+```
+
+We would like to perform a **theory-based** hypothesis test to assess whether there is evidence that there is *\underline{some difference} in average FEV1 outcomes* between groups. 
+
+\vspace{0.5cm}
+
+**a.** What are the formal hypotheses that we should use in our hypothesis test? *Your hypotheses should be mathematical statements involving clearly specified parameters.* 
+
+
+\vspace{0.5cm}
+
+
+**b.** What is the observed test statistic?
+
+
+\vspace{0.5cm}
+
+
+
+**c.** Write out the approximate theory-based null distribution for your statistic from (b).
+
+
+\vspace{0.5cm}
+
+**d.** Suppose that we get a corresponding p-value of about 0.034. Using this p-value and your observed test statistic, sketch the null distribution, indicating the center value, the approximate location of your test statistic, and the area corresponding to the p-value.
+
+```{r, echo=F, eval=F, message=F}
+ggplot(data.frame(x = c(-4, 4)), aes(x)) +
+  stat_function(fun = dt, args = list(df = 24)) +
+  stat_function(fun = dt, args = list(df = 24), xlim = c(2.2, 4),
+                geom = "area", fill = "steelblue", alpha = 0.5) +
+  stat_function(fun = dt, args = list(df = 24), xlim = c(-4, -2.2),
+                geom = "area", fill = "steelblue", alpha = 0.5) +
+  geom_vline(xintercept = 2.2, color = "red") +
+  labs(title = "S3: Null distribution t(df = 24)", x = "t", y = "Density") +
+  theme_minimal()
+```
+
+
+\vspace{0.5cm}
+
+
+
+**e.** The relevant critical value for a 90% confidence interval for our parameter is $t^*$ = 1.696. Write down an equation for the 90% confidence interval using the SE method. 
+
+\vspace{0.5cm}
+
+
+**f.** What condition(s) need to be met for us to trust our theory-based inference here? Do those conditions appear to have been met? 
+
+\vspace{0.5cm}
+
+
+**g.** What code could we have written to calculate the p-value from (d) and the critical value from (e)?
+
+
+\newpage
+
+
+## Q2: Probability
+
+David loves Labrador retrievers. On a Saturday, there is a 10% chance that he will see a Labrador retriever on his morning walk in the canyon (event $A$). *If he sees a Labrador retriever*, then there is a 99% chance that David will be in a good mood that day. *If he does not see a Labrador retriever*, there is still an 80% chance he will be in a good mood that day. Assume that David only has two moods: a good mood (event $B$) or a bad mood ($B^c$).
+
+**a.** What is the probability that David is in a good mood on Saturday? *(Do not simplify your algebra.)*
+
+
+\vspace{0.5cm}
+
+**b.** Given that David is in a **bad mood** on Saturday, what is the probability that he saw a Labrador retriever? *(Do not simplify your algebra.)*
+
+
+
+\vspace{2cm}
+
+
+## Q3: Random variables
+
+**a.** Suppose $X$ is Normally distributed with mean 230 and standard deviation 80. What is the distribution of $\frac{X - 230}{80}$?
+
+
+\vspace{0.5cm}
+
+
+**b.** What quantity does `pnorm(170, 230, 80)` correspond to? Write it down using probability notation and sketch a picture. *This a question about what the quantity represents, not the numeric value.*
+
+
+\vspace{0.5cm}
+
+**c.** What quantity does `qnorm(0.25, 230, 80)` correspond to? Write it down using probability notation and sketch a picture.
+
+
+\vspace{0.5cm}
+
+
+**d.** Suppose $X$ measures the lifetime count of Commons cookies eaten by a randomly selected Reed senior. Assume that approximately $X \sim Normal(230, 80)$. Suppose we randomly select a senior who says they've eaten 310 Commons cookies during their time at Reed. What is the z-score for the value? How should we interpret it? 
+
+
+\newpage
+
+## Q4: Linear regression (equal vs varying slopes)
+
+**Penguins**!! We build two penguin models that predict `bill_length` using `bill_depth` and `species`. One enforces equal slopes, the other allows varying slopes.
+
+```{r message=FALSE}
+library(moderndive)
+same_slope <- lm(bill_len ~ bill_dep + species, penguins)
+get_regression_table(same_slope) %>% as.data.frame()
+
+diff_slope <- lm(bill_len ~ bill_dep * species, penguins)
+get_regression_table(diff_slope) %>% as.data.frame()
+```
+
+**a.** Write out the fitted model equations for both models. Draw a rough sketch of how these variables are used to predict the response.
+
+\vspace{0.5cm}
+
+**b.** For each model, write the implied regression line specifically for Gentoo penguins.
+
+\vspace{0.5cm}
+
+**c.** How is the interpretation of the coefficient for `species: Chinstrap` different between the two models? Formally state both interpretations.
+
+\vspace{0.5cm}
+
+**d.** How is the interpretation of the coefficient for `bill_dep` different between the two models? Formally state both interpretations.
+
+
+
+\newpage
+
+## Q5: Data wrangling 
+
+
+### Pseudo-code practice
+
+```{r echo=F}
+head(penguins)
+```
+
+**Write pseudo-code to**: Remove rows where either `body_mass` or `sex` is missing, and investigate whether there are differences in median `body_mass` or `bill_len` by `sex` within the same `species`. Order the result by species. 
+
+<!-- \vspace{1cm} -->
+
+<!-- **Example pseudo-code to write as your response**: -->
+
+<!-- 1. Use `filter()` to remove rows of `penguins` where either `body_mass` or `sex` are NA.  -->
+<!-- 2. Use `group_by(sex, species)` to do the following computation for male and female penguins within each `species.` -->
+<!-- 3. Use `summarize()` to calculate the median `body_mass` and median `bill_len` within each species-sex group.  -->
+<!-- 4. Use `arrange(species)` to order the result by species. -->
+
+<!-- \vspace{2cm} -->
+
+<!-- **Actual code for reference, but not expected in your response** -->
+
+<!-- ```{r warning=F, message=F} -->
+<!-- penguins %>% -->
+<!--   filter(!is.na(body_mass), !is.na(sex)) %>% -->
+<!--   group_by(sex, species) %>% -->
+<!--   summarize(med_mass = median(body_mass), -->
+<!--             med_len = median(bill_len)) %>% -->
+<!--   arrange(species) -->
+<!-- ``` -->
+
+\vspace{0.5cm}
+
+### Explaining code
+
+```{r, warning=F, message=F, eval=F}
+penguins %>%
+  filter(!is.na(sex),
+         island %in% c("Biscoe", "Dream")) %>%
+  count(species, island, sex) %>%
+  group_by(species, island) %>%
+  mutate(prop = n / sum(n)) %>%
+  arrange(species, island, sex)
+```
+
+**Explain what each line of code does in context, and sketch what the final data frame would look like.** Reminder that there are 3 different species in `penguins`: Adelies, Gentoos, and Chinstraps.
+
+<!-- 1. Keep rows where `sex` is not missing and where penguins are either on the Dream or Biscoe islands. -->
+<!-- 2. Get counts of how many penguins on each island broken down by sex and species. -->
+<!-- 3. For each species on each island, calculate the proportion of male and female penguins.  -->
+<!-- 4. Sort the result by species, island, and sex. -->
+
+<!-- ```{r, warning=F, message=F, eval=T, echo=F} -->
+<!-- penguins %>% -->
+<!--   filter(!is.na(sex), -->
+<!--          island %in% c("Biscoe", "Dream")) %>% -->
+<!--   count(species, island, sex) %>% -->
+<!--   group_by(species, island) %>% -->
+<!--   mutate(prop = n / sum(n)) %>% -->
+<!--   arrange(species, island, sex) -->
+<!-- ``` -->
+

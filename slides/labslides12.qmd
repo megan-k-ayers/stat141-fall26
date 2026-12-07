@@ -1,0 +1,151 @@
+---
+pagetitle: "Lab 12: Exam Review"
+editor: source
+draft: true
+format: 
+  revealjs:
+    chalkboard: true
+    incremental: true
+    theme: [default, custom.scss]
+    height: 900
+    width: 1600
+    slide-number: c
+    auto-stretch: false
+    callout-appearance: simple
+    pdf-max-pages-per-slide: 2
+    menu: 
+      side: right
+      numbers: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+#| warning: false
+#| message: false
+
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, 
+                      fig.retina = 3, fig.align = 'center')
+library(knitr)
+library(tidyverse)
+```
+
+::::: columns
+::: {.column .center width="60%"}
+![](img/DAW_prev.jpeg){width="90%"}
+:::
+
+::: {.column .center width="40%"}
+<br>
+
+::: {style="font-size:0.9em;"}
+
+[Lab 12: Final Exam Review]{.custom-title}
+
+:::
+
+<br> <br> <br> <br>
+
+[Megan Ayers]{.custom-subtitle}
+
+[Stat 141 \| Fall 2026]{.custom-subtitle}
+:::
+:::::
+
+------------------------------------------------------------------------
+
+## Topic voting results
+
+```{r}
+votes <- read.csv("data/Stat 141 Review Votes - Sheet1.csv")
+
+votes %>%
+  mutate(topic = trimws(topic)) %>%
+  count(topic) %>%
+  arrange(-n)
+```
+
+
+------------------------------------------------------------------------
+
+### Confidence intervals flowchart 
+
+
+::: {.content-visible when-format="revealjs"}
+::: {.r-stack}
+![](img/ci-flowchart/ci-flowchart-1.svg){.fragment .fade-out fragment-index=1 width="100%"}
+
+![](img/ci-flowchart/ci-flowchart-2.svg){.fragment .fade-in-then-out fragment-index=1 width="100%"}
+
+![](img/ci-flowchart/ci-flowchart-3.svg){.fragment .fade-in-then-out fragment-index=2 width="100%"}
+
+![](img/ci-flowchart/ci-flowchart-4.svg){.fragment .fade-in-then-out fragment-index=3 width="100%"}
+
+![](img/ci-flowchart/ci-flowchart-5.svg){.fragment .fade-in-then-out fragment-index=4 width="100%"}
+
+![](img/ci-flowchart/ci-flowchart-6.svg){.fragment .fade-in-then-out fragment-index=5 width="100%"}
+
+![](img/ci-flowchart/ci-flowchart-7.svg){.fragment fragment-index=6 width="100%"}
+:::
+:::
+
+
+<!-- ![](img/ci-flowchart/ci-flowchart-7.svg){width="100%"} -->
+
+
+
+::: {.content-visible when-format="beamer"}
+```{=latex}
+\centering
+\includegraphics<1>[page=1,width=\linewidth]{img/ci-flowchart/ci-flowchart.pdf}%
+\includegraphics<2>[page=2,width=\linewidth]{img/ci-flowchart/ci-flowchart.pdf}%
+\includegraphics<3>[page=3,width=\linewidth]{img/ci-flowchart/ci-flowchart.pdf}%
+\includegraphics<4>[page=4,width=\linewidth]{img/ci-flowchart/ci-flowchart.pdf}%
+\includegraphics<5>[page=5,width=\linewidth]{img/ci-flowchart/ci-flowchart.pdf}%
+\includegraphics<6>[page=6,width=\linewidth]{img/ci-flowchart/ci-flowchart.pdf}%
+\includegraphics<7>[page=7,width=\linewidth]{img/ci-flowchart/ci-flowchart.pdf}
+```
+:::
+
+
+------------------------------------------------------------------------
+
+### Practice problems
+
+::: nonincremental
+
+- For the rest of class, work on problems from the worksheet in groups of 3-4 at the board.
+
+- You may not get to all of the problems: pick the ones you feel least certain about.
+
+- When you complete a problem, raise your hand if you want me to check your solutions (I'll post these too).
+
+:::
+
+::: nonincremental
+
+::::: columns
+
+::: column
+
+- **Q1**: Theory-based inference
+- **Q2**: Probability
+- **Q3**: Random variables (quiz 8 inspired)
+
+:::
+
+::: column
+
+- **Q4**: Linear regression (equal vs varying slopes)
+- **Q5**: Data wrangling 
+
+:::
+
+:::::
+
+:::
+
