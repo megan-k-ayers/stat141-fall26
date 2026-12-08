@@ -1,7 +1,7 @@
 ---
 pagetitle: "Lab 12: Exam Review"
 editor: source
-draft: true
+draft: false
 format: 
   revealjs:
     chalkboard: true
@@ -58,7 +58,13 @@ library(tidyverse)
 
 ------------------------------------------------------------------------
 
-## Topic voting results
+## Quick note
+
+- If you missed a quiz and want a copy of it to practice with, drop by my office or message/email me! 
+
+------------------------------------------------------------------------
+
+## Review topic voting results
 
 ```{r}
 votes <- read.csv("data/Stat 141 Review Votes - Sheet1.csv")
@@ -68,6 +74,11 @@ votes %>%
   count(topic) %>%
   arrange(-n)
 ```
+
+
+------------------------------------------------------------------------
+
+### There are only two (ish) confidence intervals 
 
 
 ------------------------------------------------------------------------

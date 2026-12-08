@@ -2380,6 +2380,27 @@
     "text": "Summary Thoughts on Graphical Considerations\n\nGood graphics are one’s where the findings and insights are obvious to the viewer.\n\nAdd information and key context.\n\nFacilitate the comparisons that correspond to the research question.\n\nRecall the three Georgia COVID counts graphs from Day 1!\n\nData visualizations are not neutral.\nIt is easier to see the differences and similarities between different types of graphics if we learn the grammar of graphics.\nPracticing decomposing graphics should make it easier for us to compose our own graphics."
   },
   {
+    "objectID": "slides/labslides12.html#quick-note",
+    "href": "slides/labslides12.html#quick-note",
+    "title": "STAT 141",
+    "section": "Quick note",
+    "text": "Quick note\n\nIf you missed a quiz and want a copy of it to practice with, drop by my office or message/email me!"
+  },
+  {
+    "objectID": "slides/labslides12.html#review-topic-voting-results",
+    "href": "slides/labslides12.html#review-topic-voting-results",
+    "title": "STAT 141",
+    "section": "Review topic voting results",
+    "text": "Review topic voting results\n\nvotes &lt;- read.csv(\"data/Stat 141 Review Votes - Sheet1.csv\")\n\nvotes %&gt;%\n  mutate(topic = trimws(topic)) %&gt;%\n  count(topic) %&gt;%\n  arrange(-n)\n\n                                                                      topic n\n1                                                                       TBI 9\n2                                                          Random Variables 8\n3                                                               Probability 5\n4                                                      Confidence intervals 4\n5                                                        Hypothesis testing 4\n6                                                                       MLR 4\n7                                                 TBI (means/diff in means) 3\n8               TBI: conditions and when to use what formula/test statistic 3\n9                                                            Data Wrangling 2\n10                                                           pnorm vs qnorm 2\n11                                                  Equal vs varying slopes 1\n12 How to write pseudocode or precisely describe coding steps ex. Quiz 7 3b 1\n13                               Hypothesis testing vs confidence intervals 1\n14                               Quiz 7 3a (elements of null distributions) 1\n15                                 R code for difference in props/means TBI 1\n16                                   R code for inference for linear models 1\n17                                                    Sampling/study design 1\n18                                                  Type 1 vs Type 2 errors 1\n19                                                         pnorm vs 1-pnorm 1\n20                                         simulating the null distribution 1"
+  },
+  {
+    "objectID": "slides/inference_for_regression_activity_SOLUTIONS.html#data-flights-to-pdx-airport",
+    "href": "slides/inference_for_regression_activity_SOLUTIONS.html#data-flights-to-pdx-airport",
+    "title": "Multiple Linear Regression: Inference and Model Selection",
+    "section": "Data: Flights to PDX Airport",
+    "text": "Data: Flights to PDX Airport\nWe will analyze data on flights arriving to the PDX airport in 2013. We have data on \\(n=1341\\) randomly sampled flights, and for each flight, we have 4 variables:\n\n\n\nResponse: Arrival Delay in minutes (arr_delay). Can be negative if flight arrived early.\nExplanatory 1: Airline Carrier (carrier).\nExplanatory 2: Departure Delay in minutes (dep_delay). Can be negative if the flight departed early.\nExplanatory 3: Air Time in minutes (air_time).\n\n\n\n\n\n\n\n\n\n\n\n\nQuestion 1: Which variables seem to be important predictors of arrival delay? Consider the plots above and context.\n\nDefinitely departure delay, probably air time, maybe carrier but hard to tell."
+  },
+  {
     "objectID": "readings/reading39.html",
     "href": "readings/reading39.html",
     "title": "Stat 141: Readings for December 4, 2026",
@@ -2882,13 +2903,6 @@
     "title": "Stat 141: Readings for December 2, 2026",
     "section": "",
     "text": "No new readings for today!"
-  },
-  {
-    "objectID": "slides/inference_for_regression_activity_SOLUTIONS.html#data-flights-to-pdx-airport",
-    "href": "slides/inference_for_regression_activity_SOLUTIONS.html#data-flights-to-pdx-airport",
-    "title": "Multiple Linear Regression: Inference and Model Selection",
-    "section": "Data: Flights to PDX Airport",
-    "text": "Data: Flights to PDX Airport\nWe will analyze data on flights arriving to the PDX airport in 2013. We have data on \\(n=1341\\) randomly sampled flights, and for each flight, we have 4 variables:\n\n\n\nResponse: Arrival Delay in minutes (arr_delay). Can be negative if flight arrived early.\nExplanatory 1: Airline Carrier (carrier).\nExplanatory 2: Departure Delay in minutes (dep_delay). Can be negative if the flight departed early.\nExplanatory 3: Air Time in minutes (air_time).\n\n\n\n\n\n\n\n\n\n\n\n\nQuestion 1: Which variables seem to be important predictors of arrival delay? Consider the plots above and context.\n\nDefinitely departure delay, probably air time, maybe carrier but hard to tell."
   },
   {
     "objectID": "slides/labslides01.html#quick-announcement-latex-workshop",

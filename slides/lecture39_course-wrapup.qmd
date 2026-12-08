@@ -87,7 +87,7 @@ penguins$species <- factor(penguins$species,levels=c("Chinstrap","Gentoo","Adeli
 
 ## Special shoutouts...
 
-`case_when()` and I would like to thank all 26 of you who always used the same spelling/format of your name for every "Question of the Day"!
+`case_when()` and I would like to thank all 29 of you who always used the same spelling/format of your name for every "Question of the Day"!
 
 <br>
 

@@ -16,7 +16,7 @@ header-includes:
 
 ## Q1: Theory-based inference
 
-Suppose we want to evaluate how frequent cigarette smoking relates to respiratory health. [We study a randomly sampled group of cigarette smokers and a randomly sampled group of individuals who never smoke.](https://pubmed.ncbi.nlm.nih.gov/37044158/) Our response variable in both groups measures "forced expiratory volume" (FEV1), which is an indicator of lung function (where a higher number indicates better health). The following chunk shows the results of our study:
+Suppose we want to evaluate how frequent cigarette smoking relates to respiratory health. We study a randomly sampled group of cigarette smokers and a randomly sampled group of individuals who never smoke. Our response variable in both groups measures "forced expiratory volume" (FEV1), which is an indicator of lung function (where a higher number indicates better health). The following chunk shows the results of our study:
 
 ```{r echo=T, eval=F}
 our_sample %>% group_by(group) %>% 
